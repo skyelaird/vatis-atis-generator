@@ -24,6 +24,8 @@ return [
 
     // Runway surface conditions added to the NOTAMs: 'navcanada' (Canadian
     // aerodromes, from NAV CANADA's NOTAM service) or 'none'.
+    // NAV CANADA's Terms of Use reserve reuse of its data to its written
+    // permission: use 'navcanada' only with NAV CANADA's agreement.
     'rsc'     => 'navcanada',
     'rsc_ttl' => 300,
 

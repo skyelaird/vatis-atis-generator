@@ -164,6 +164,6 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
 - METAR decoding: **php-metar-decoder** by Safran Cassiopée (GPL-3.0-or-later),
   vendored in `src/Metar/`.
 - NOTAM data: NAV CANADA's public flight planning service. For flight
-  simulation use only.
+  simulation use only. NAV CANADA's NOTAM service is covered by its [Terms of Use](https://www.navcanada.ca/en/terms-of-use.aspx), which reserve reuse to NAV CANADA's written permission: run the `navcanada` RSC provider only with NAV CANADA's agreement, otherwise set `rsc` to `none`.
 - Built for the VATSIM CZQM/CZQX vACC. For flight simulation only; never for
   real-world navigation.

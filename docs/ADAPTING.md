@@ -160,8 +160,10 @@ should never appear anywhere, or ask each vACC to fix its own profile instead.
 
 ### RSC
 
+NAV CANADA's NOTAM service is covered by its [Terms of Use](https://www.navcanada.ca/en/terms-of-use.aspx), which reserve reuse to NAV CANADA's written permission: run the `navcanada` RSC provider only with NAV CANADA's agreement, otherwise set `rsc` to `none`.
+
 NAV CANADA's NOTAM service covers every Canadian aerodrome, so RSC works
-nationally as is. Each aerodrome's NOTAMs are fetched only when an ATIS for it
+nationally as is, technically. Each aerodrome's NOTAMs are fetched only when an ATIS for it
 is built, and cached for `rsc_ttl` seconds (default 300), so load grows with
 the number of active ATIS stations, not with the number of airports.
 
