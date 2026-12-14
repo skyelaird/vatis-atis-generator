@@ -1,0 +1,17 @@
+{
+ "meta": {
+  "note": "Synthetic CYYT RSC: CRFI line, inline CRFI N/R, TALPA section, French part; plus an expired NOTAM with a later B)."
+ },
+ "data": [
+  {
+   "type": "notam",
+   "location": "CYYT",
+   "text": "{\"raw\": \"(S9001/26 NOTAMN\\nQ) CZQX/QFAXX/IV/NBO/A/000/999/4737N05244W005\\nA) CYYT B) 2612141216 C) 2612142016\\nE) RSC 10 3/3/2 100 PCT COMPACTED SNOW, 100 PCT COMPACTED SNOW, 100 PCT SLUSH 1/8IN. 150FT WIDTH. \\nVALID DEC 14 1216 - DEC 14 2016.\\n\\nRSC 28 2/3/3 100 PCT SLUSH 1/8IN, 100 PCT COMPACTED SNOW, 100 PCT COMPACTED SNOW. CRFI N/R. \\nVALID DEC 14 1216 - DEC 14 2016.\\n\\nRSC 16 5/5/5 100 PCT WET, 100 PCT WET, 100 PCT WET. CRFI 16 .45 -6C 1215. \\nVALID DEC 14 1216 - DEC 14 2016.\\n\\nADDN NON-GRF/TALPA INFO:\\nCRFI 10 .32 -6C 1210.\\nRMK: TWY A 100 PCT COMPACTED SNOW.\\n\\nFR:\\nRSC 10 3/3/2 100 PCT NEIGE COMPACTEE.)\", \"english\": null, \"french\": null}"
+  },
+  {
+   "type": "notam",
+   "location": "CYYT",
+   "text": "{\"raw\": \"(S8999/26 NOTAMN\\nQ) CZQX/QFAXX/IV/NBO/A/000/999/4737N05244W005\\nA) CYYT B) 2612150000 C) 2612140100\\nE) RSC 10 1/1/1 ICE. VALID DEC 14 0000 - DEC 14 0100.)\", \"english\": null, \"french\": null}"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Runs vATIS's own AtisBuilder headless. Point VatisDir at a clone of
+    github.com/vatis-project/vatis (default: a "vatis" folder next to this repo):
+      dotnet build -c Release -p:VatisDir=/path/to/vatis
+    See README.md in this folder.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+    <NoWarn>$(NoWarn);CS8618;CS8602;CS8604</NoWarn>
+    <VatisDir Condition="'$(VatisDir)' == ''">$(MSBuildThisFileDirectory)../../../vatis</VatisDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(VatisDir)/vATIS.Desktop/vATIS.Desktop.csproj" />
+  </ItemGroup>
+</Project>

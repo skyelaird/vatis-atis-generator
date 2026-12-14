@@ -1,0 +1,8 @@
+/vendor/
+/config/config.php
+/tests/harness/bin/
+/tests/harness/obj/
+*.tmp
+.DS_Store
+.idea/
+.vscode/

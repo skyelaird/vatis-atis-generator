@@ -1,0 +1,4 @@
+* text=auto eol=lf
+profiles/*.json -text
+tests/parity/*.json -text
+*.sh text eol=lf

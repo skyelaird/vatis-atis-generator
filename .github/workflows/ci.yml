@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, json, curl
+          coverage: none
+      - name: Lint
+        run: find src public config tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Tests (text parity with vATIS, conditions, RSC, HTTP)
+        run: php tests/run.php

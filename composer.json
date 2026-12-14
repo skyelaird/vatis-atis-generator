@@ -1,0 +1,25 @@
+{
+    "name": "skyelaird/vatis-atis-generator",
+    "description": "External ATIS generator for vATIS (VATSIM): vATIS-identical text and voice from a vATIS profile, plus runway surface conditions and live online conditions.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "keywords": ["vatsim", "vatis", "atis", "metar", "notam", "rsc", "flight-simulation"],
+    "homepage": "https://github.com/skyelaird/vatis-atis-generator",
+    "authors": [
+        {"name": "Joel Morin", "role": "CZQM/CZQX vACC Operations Lead"}
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "suggest": {
+        "ext-curl": "Faster upstream fetches; PHP streams are used without it"
+    },
+    "autoload": {
+        "psr-4": {"AtisGenerator\\": "src/"}
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}

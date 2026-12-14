@@ -1,0 +1,22 @@
+{
+ "meta": {
+  "note": "CYHZ NOTAMs from NAV CANADA CFPS, 2026-12-14 14:21Z, trimmed. S3484/26 shortened for the test."
+ },
+ "data": [
+  {
+   "type": "notam",
+   "location": "CYHZ",
+   "text": "{\"raw\": \"(S3531/26 NOTAMR S3484/26\\nQ) CZQM/QFAXX/IV/NBO/A/000/999/4453N06331W005\\nA) CYHZ B) 2612141354 C) 2612142154\\nE) RSC 05 5/5/5 100 PCT WET, 100 PCT WET, 100 PCT WET. CHEMICAL \\nRESIDUE PRESENT. VALID DEC 14 1344 - DEC 14 2144.\\n\\nRSC 23 5/5/5 100 PCT WET, 100 PCT WET, 100 PCT WET. CHEMICAL \\nRESIDUE PRESENT. VALID DEC 14 1344 - DEC 14 2144.\\n\\nRSC 14 5/5/5 100 PCT WET, 100 PCT WET, 100 PCT WET. CHEMICAL \\nRESIDUE PRESENT. VALID DEC 14 1347 - DEC 14 2147.\\n\\nRSC 32 5/5/5 100 PCT WET, 100 PCT WET, 100 PCT WET. CHEMICAL \\nRESIDUE PRESENT. VALID DEC 14 1347 - DEC 14 2147.\\n\\nADDN NON-GRF/TALPA INFO:)\", \"english\": null, \"french\": null}"
+  },
+  {
+   "type": "notam",
+   "location": "CYHZ",
+   "text": "{\"raw\": \"(S3484/26 NOTAMN\\nQ) CZQM/QFAXX/IV/NBO/A/000/999/4453N06331W005\\nA) CYHZ B) 2612140824 C) 2612141624\\nE) RSC 23 6/6/6 DRY, DRY, DRY. CHEMICAL RESIDUE PRESENT. VALID DEC 14 0824 - DEC 14 1624.)\", \"english\": null, \"french\": null}"
+  },
+  {
+   "type": "notam",
+   "location": "CYHZ",
+   "text": "{\"raw\": \"(E7862/26 NOTAMN\\nQ) CZQM/QFIAU/IV/NBO/A/000/999/4453N06331W005\\nA) CYHZ B) 2612141300 C) 2612150100\\nE) DE-ICE PADS 1 AND 2 CLSD)\", \"english\": null, \"french\": null}"
+  }
+ ]
+}

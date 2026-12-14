@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATIS generator for vATIS — preview</title>
+<style>
+  :root { --bg:#f6f7f9; --fg:#1b1f24; --muted:#5b6470; --card:#fff; --line:#d9dde3; --accent:#1f6feb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1216; --fg:#e6e9ed; --muted:#9aa4b1; --card:#171b21; --line:#2a313a; --accent:#4c8dff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:920px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.sub { margin:0 0 22px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr 90px; gap:12px; }
+  label { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+  select, input, textarea { width:100%; font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; padding:7px 9px; }
+  textarea { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; resize:vertical; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  button { font:inherit; border:0; border-radius:6px; padding:8px 16px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  pre { white-space:pre-wrap; word-wrap:break-word; margin:0; font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .out h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 6px; }
+  .meta { font-size:13px; color:var(--muted); }
+  .err { color:#d1242f; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>ATIS generator for vATIS</h1>
+  <p class="sub">Preview what this server sends to vATIS for a station and preset. The voice text is what vATIS reads before its own speech formatting.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="station">Station</label><select id="station"></select></div>
+      <div><label for="preset">Preset</label><select id="preset"></select></div>
+      <div><label for="letter">Letter</label><input id="letter" value="A" maxlength="1"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label for="metar">METAR</label>
+      <textarea id="metar" rows="2" placeholder="Fetched automatically for the station; edit freely"></textarea>
+    </div>
+    <div class="row">
+      <button id="go">Build ATIS</button>
+      <button id="refresh" class="secondary">Fetch current METAR</button>
+      <span class="meta" id="status"></span>
+    </div>
+  </div>
+
+  <div class="card out"><h2>Text</h2><pre id="text">—</pre></div>
+  <div class="card out"><h2>Voice (before vATIS speech formatting)</h2><pre id="voice">—</pre></div>
+  <div class="card out">
+    <h2>Details</h2>
+    <div class="meta" id="details">—</div>
+  </div>
+  <div class="card out">
+    <h2>vATIS external generator URLs for this preset</h2>
+    <pre id="urls">—</pre>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const api = new URL('api/v1/', location.href);
+let stations = [];
+
+function key(s) { return s.profile + '|' + s.icao; }
+
+async function loadStations() {
+  try {
+    const r = await fetch(new URL('stations', api));
+    stations = await r.json();
+  } catch (e) { $('status').textContent = 'Could not load stations.'; $('status').className = 'meta err'; return; }
+  $('station').innerHTML = stations.map(s =>
+    `<option value="${key(s)}">${s.icao} — ${s.name} (${s.profile})</option>`).join('');
+  stationChanged();
+}
+
+function current() { return stations.find(s => key(s) === $('station').value); }
+
+function stationChanged() {
+  const s = current(); if (!s) return;
+  $('preset').innerHTML = s.presets.map(p => `<option>${p}</option>`).join('');
+  fetchMetar();
+}
+
+async function fetchMetar() {
+  const s = current(); if (!s) return;
+  $('status').textContent = 'Fetching METAR…'; $('status').className = 'meta';
+  try {
+    const r = await fetch(new URL('metar/' + s.icao, api));
+    if (r.ok) { $('metar').value = (await r.text()).trim(); $('status').textContent = ''; }
+    else $('status').textContent = 'No current METAR; paste one.';
+  } catch (e) { $('status').textContent = 'No current METAR; paste one.'; }
+}
+
+function query(extra) {
+  const s = current();
+  const q = new URLSearchParams({ preset: $('preset').value, metar: $('metar').value.trim(),
+                                  letter: ($('letter').value || 'A').toUpperCase(), profile: s.profile });
+  return q.toString() + (extra || '');
+}
+
+async function build() {
+  const s = current(); if (!s) return;
+  $('status').textContent = 'Building…'; $('status').className = 'meta';
+  const r = await fetch(new URL('atis/' + s.icao + '?' + query(), api));
+  if (!r.ok) { $('status').textContent = await r.text(); $('status').className = 'meta err'; return; }
+  const d = await r.json();
+  $('text').textContent = d.text;
+  $('voice').textContent = d.voice;
+  $('details').innerHTML =
+    `Profile <code>${d.profile}</code> · runways for RSC: <code>${d.runways.join(', ') || 'none'}</code><br>` +
+    `RSC added: ${d.rsc.length ? d.rsc.map(x => `<code>${x}</code>`).join('<br>') : 'none'}<br>` +
+    `Controllers online used for online conditions: ${d.online.length}`;
+  const base = new URL('atis/' + s.icao, api).href;
+  const shared = stations.filter(x => x.icao === s.icao).length > 1;
+  const q = '?preset=' + encodeURIComponent($('preset').value) +
+            '&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy' +
+            (shared ? '&profile=' + encodeURIComponent(s.profile) : '');
+  $('urls').textContent = 'Text:  ' + base + '/text' + q + '\nVoice: ' + base + '/voice' + q;
+  $('status').textContent = '';
+}
+
+$('station').addEventListener('change', stationChanged);
+$('go').addEventListener('click', build);
+$('refresh').addEventListener('click', fetchMetar);
+loadStations();
+</script>
+</body>
+</html>
