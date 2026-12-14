@@ -172,6 +172,17 @@ check(str_contains($withPdc['text'], 'PDC'), 'online condition fires when CZQM_C
 check($withPdc['rsc'] === [], 'rsc=0 switches RSC off');
 
 check(Generator::forVatisText("A [B]\nC") === 'A (B)<br>C', 'brackets and line breaks prepared for vATIS');
+$base = ['preset' => 'RWY 23', 'letter' => 'C', 'online' => '', 'metar' => 'CYHZ 141400Z 18008KT 15SM FEW030 02/M02 A2998'];
+$sent = $gen->build('CYHZ', $base + ['arptcond' => 'LDG AND DEP RWY 23. LAHSO IN EFFECT, INFORM ATC ON INITIAL CTC IF UNABLE', 'notams' => 'TWY B CLSD']);
+check(str_contains($sent['text'], 'LAHSO IN EFFECT'), 'arptcond: the conditions vATIS sends are used', $sent['text']);
+check(! str_contains($sent['text'], 'REQ APCH'), 'arptcond: our own copy of the conditions is replaced, not added to', $sent['text']);
+check((bool) preg_match('/TWY B CLSD\. RSC 23 /', $sent['text']), 'notams: vATIS NOTAMs first, then RSC, with a full stop between', $sent['text']);
+check(str_contains($sent['voice'], 'LAND AND HOLD SHORT OPERATIONS'), 'arptcond reaches the voice script, through the contractions', $sent['voice']);
+$literal = $gen->build('CYHZ', $base + ['arptcond' => '$arptcond', 'notams' => '$notams']);
+check($literal['text'] === $out['text'], 'an older vATIS sending the literal $arptcond/$notams changes nothing', $literal['text']);
+$empty = $gen->build('CYHZ', $base + ['arptcond' => '', 'notams' => '']);
+check(! str_contains($empty['text'], 'REQ APCH') && str_contains($empty['text'], 'RSC 23'), 'empty arptcond means no conditions selected; RSC still added', $empty['text']);
+
 
 // -------------------------------------------------------------------- HTTP
 section('HTTP routes');

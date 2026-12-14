@@ -61,7 +61,7 @@ foreach ($p->stations as $s) {
     foreach ($s->presets as $pr) {
         $pr->id = $uuid();
         $q = '?preset=' . rawurlencode((string) $pr->name)
-            . '&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy'
+            . '&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy&arptcond=$arptcond&notams=$notams'
             . ($opts['profile-key'] ? '&profile=' . rawurlencode($opts['profile-key']) : '');
         $gen = (isset($pr->externalGenerator) && is_object($pr->externalGenerator)) ? $pr->externalGenerator : new stdClass();
         $gen->enabled = true;

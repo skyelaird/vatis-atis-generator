@@ -99,7 +99,7 @@ For each preset, in **ATIS Configuration → Presets**, tick
 
 | Field | Value |
 |---|---|
-| Text ATIS URL | `https://YOUR-SERVER/api/v1/atis/CYHZ/text?preset=RWY%2023&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy` |
+| Text ATIS URL | `https://YOUR-SERVER/api/v1/atis/CYHZ/text?preset=RWY%2023&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy&arptcond=$arptcond&notams=$notams` |
 | Voice ATIS URL | the same with `/voice` instead of `/text` |
 | Arrival / Departure Runways | leave empty: RSC follows the runways in the preset name. Fill in to override. |
 

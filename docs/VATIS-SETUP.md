@@ -26,7 +26,7 @@ copy of the profile.
 2. Tick **Use external ATIS generator (e.g. UniATIS)**. The External ATIS
    Generator box appears.
 3. **Text ATIS URL**:
-   `https://YOUR-SERVER/api/v1/atis/CYHZ/text?preset=RWY%2023&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy`
+   `https://YOUR-SERVER/api/v1/atis/CYHZ/text?preset=RWY%2023&metar=$metar&letter=$atiscode&arr=$arrrwy&dep=$deprwy&arptcond=$arptcond&notams=$notams`
 4. **Voice ATIS URL**: the same with `/voice` instead of `/text`.
 5. Leave **Arrival Runways** and **Departure Runways** empty unless the
    preset's runways for RSC differ from the numbers in its name. Approaches In
@@ -43,6 +43,7 @@ The preview page on the server prints both URLs for any preset.
 | `metar=$metar` | Filled by vATIS with the current METAR |
 | `letter=$atiscode` | Filled by vATIS with the ATIS letter |
 | `arr=$arrrwy`, `dep=$deprwy` | Filled from the preset's Arrival/Departure Runways fields; used to pick RSC runways when not empty |
+| `arptcond=$arptcond`, `notams=$notams` | The airport conditions and NOTAMs the controller has selected in vATIS (free text plus ticked definitions). Used instead of the server's copy when vATIS fills them in; a vATIS without these variables sends the literal text, which is ignored. Proposed to vATIS in Dec 2026; not in a release yet. |
 | `profile` | Only when the server has the airport in more than one profile |
 | `rsc=0` | Leave RSC out for this preset |
 
