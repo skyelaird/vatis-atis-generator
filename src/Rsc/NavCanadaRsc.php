@@ -55,7 +55,7 @@ final class NavCanadaRsc implements RscProvider
         $out = [];
         foreach ($runways as $rwy) {
             foreach ($rsc as $line) {
-                if (preg_match('/^RSC ' . preg_quote($rwy, '/') . '\s/', $line)) $out[] = $line;
+                if (preg_match('/^RSC ' . preg_quote($rwy, '/') . '\s/', $line)) $out[] = RscBrief::line($line);
             }
         }
         return array_values(array_unique($out));

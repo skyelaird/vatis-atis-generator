@@ -27,6 +27,7 @@ use AtisGenerator\OnlineCondition;
 use AtisGenerator\Profiles\ProfileStore;
 use AtisGenerator\Rsc\NavCanadaRsc;
 use AtisGenerator\Rsc\NoRsc;
+use AtisGenerator\Rsc\RscBrief;
 use AtisGenerator\VatisAtis;
 use AtisGenerator\WeatherCondition;
 
@@ -139,15 +140,22 @@ $fixture = fn (string $icao): ?string => @file_get_contents(__DIR__ . "/fixtures
 $rsc = new NavCanadaRsc($cache, 0, $fixture, new DateTimeImmutable('2026-12-14 15:00', new DateTimeZone('UTC')));
 
 $got = $rsc->lines('CYHZ', ['23']);
-check($got === ['RSC 23 5/5/5 100 PCT WET, 100 PCT WET, 100 PCT WET. CHEMICAL RESIDUE PRESENT. VALID DEC 14 1344 - DEC 14 2144.'],
-    'CYHZ 23: newest RSC NOTAM, wrapped lines joined', json_encode($got));
+check($got === ['RSC 23 5/5/5 100 PCT WET. VALID DEC 14 1344 - DEC 14 2144.'],
+    'CYHZ 23: newest RSC NOTAM, cut to codes, contaminant and validity', json_encode($got));
 check(count($rsc->lines('CYHZ', ['05', '32'])) === 2, 'CYHZ 05/32: one line per runway');
 check($rsc->lines('CYHZ', ['09']) === [], 'CYHZ 09: unknown runway gives nothing');
 
 $got = $rsc->lines('CYYT', ['10', '28', '16']);
 check(count($got) === 3, 'CYYT: expired NOTAM ignored, three runways', json_encode($got));
 check(str_starts_with($got[0] ?? '', 'RSC 10 3/3/2'), 'CYYT 10 from the NOTAM in force, not the expired one');
-check(str_contains($got[1] ?? '', 'CRFI N/R'), 'CYYT 28: inline CRFI N/R kept');
+check(! str_contains($got[1] ?? '', 'CRFI'), 'CYYT 28: remarks such as an inline CRFI dropped', json_encode($got));
+
+check(RscBrief::line('RSC 14R 4/3/3 100 PCT FROST, 100 PCT FROST, 100 PCT FROST. ALL RWYCC DOWNGRADED, TURN AROUNDS SLIPPERY. VALID DEC 14 2013 - DEC 15 0414.')
+    === 'RSC 14R 4/3/3 100 PCT FROST. VALID DEC 14 2013 - DEC 15 0414.', 'brief: identical thirds said once, remarks dropped');
+check(RscBrief::line('RSC 10 5/3/3 100 PCT WET, 50 PCT 1/8IN DRY SNOW, 50 PCT 1/8IN DRY SNOW. 160FT WIDTH. VALID DEC 14 1200 - DEC 14 2000.')
+    === 'RSC 10 5/3/3 100 PCT WET, 50 PCT 1/8IN DRY SNOW, 50 PCT 1/8IN DRY SNOW. VALID DEC 14 1200 - DEC 14 2000.', 'brief: different thirds kept in order');
+check(RscBrief::line('RSC 13/31 DRY. 130FT WIDTH. 3FT WINDROWS 10FT ALONG INSIDE SOUTH-WEST. VALID DEC 14 1730 - DEC 15 0130.')
+    === 'RSC 13/31 DRY. VALID DEC 14 1730 - DEC 15 0130.', 'brief: full-length report without codes');
 check(! str_contains($got[2] ?? '', 'CRFI 16'), 'CYYT 16: per-runway CRFI cut off', $got[2] ?? '');
 check(! str_contains(implode(' ', $got), 'NEIGE') && ! str_contains(implode(' ', $got), 'TWY A'), 'CYYT: French and TALPA remarks dropped');
 
