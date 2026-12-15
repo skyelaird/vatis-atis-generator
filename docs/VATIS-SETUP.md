@@ -46,6 +46,7 @@ The preview page on the server prints both URLs for any preset.
 | `arptcond=$arptcond`, `notams=$notams` | The airport conditions and NOTAMs the controller has selected in vATIS (free text plus ticked definitions). Used instead of the server's copy when vATIS fills them in; a vATIS without these variables sends the literal text, which is ignored. Proposed to vATIS in Dec 2026; not in a release yet. |
 | `profile` | Only when the server has the airport in more than one profile |
 | `rsc=0` | Leave RSC out for this preset |
+| `plain=1` | No airport condition or NOTAM definitions: the preset's own text, the weather and the RSC only. Nothing is published that the controller can't see in the vATIS window. |
 
 ## What controllers will notice
 

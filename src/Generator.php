@@ -67,7 +67,7 @@ final class Generator
             ? array_values(array_filter(array_map('trim', explode(',', strtoupper((string) $q['online'])))))
             : ($this->online?->callsigns() ?? []);
 
-        $opt = ['notams' => implode(' ', $rsc), 'online' => $online];
+        $opt = ['notams' => implode(' ', $rsc), 'online' => $online, 'plain' => ($q['plain'] ?? '0') === '1'];
         // vATIS fills $arptcond / $notams with the controller's airport conditions
         // and NOTAMs where it supports them; an older vATIS leaves the literal.
         foreach (['arptcond' => 'composedAirportConditions', 'notams' => 'composedNotams'] as $param => $key) {

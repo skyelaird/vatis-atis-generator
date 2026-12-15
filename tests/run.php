@@ -178,6 +178,11 @@ $withPdc = $gen->build('CYHZ', ['preset' => 'RWY 23', 'letter' => 'C', 'online' 
     'metar' => 'CYHZ 141400Z 18008KT 15SM FEW030 02/M02 A2998']);
 check(str_contains($withPdc['text'], 'PDC'), 'online condition fires when CZQM_CTR is online', $withPdc['text']);
 check($withPdc['rsc'] === [], 'rsc=0 switches RSC off');
+$plain = $gen->build('CYHZ', ['preset' => 'RWY 23', 'letter' => 'C', 'online' => 'CZQM_CTR', 'rsc' => '0', 'plain' => '1',
+    'metar' => 'CYHZ 141400Z 18008KT 1/4SM R23/1000FT/N FG VV002 02/02 A2998']);
+check(! str_contains($plain['text'], 'PDC'), 'plain=1: no online-activated definitions', $plain['text']);
+check(! str_contains($plain['text'], 'LOW VIS'), 'plain=1: no weather-activated definitions', $plain['text']);
+check(str_contains($plain['text'], 'RWY 23'), 'plain=1: preset text kept', $plain['text']);
 
 check(Generator::forVatisText("A [B]\nC") === 'A (B)<br>C', 'brackets and line breaks prepared for vATIS');
 $base = ['preset' => 'RWY 23', 'letter' => 'C', 'online' => '', 'metar' => 'CYHZ 141400Z 18008KT 15SM FEW030 02/M02 A2998'];

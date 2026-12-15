@@ -120,7 +120,7 @@ to generate a ready-to-import "beta" profile with every preset switched over:
 | `GET /api/v1/health` | Version and profiles loaded |
 
 Optional parameters on the ATIS requests: `arr`, `dep` (runways for RSC),
-`rsc=0` (no RSC), `profile=<key>` (when an airport is in more than one
+`rsc=0` (no RSC), `plain=1` (preset text, weather and RSC only: no condition or NOTAM definitions), `profile=<key>` (when an airport is in more than one
 profile), `online=CALLSIGN,...` (override the VATSIM feed, for previews and
 tests).
 
